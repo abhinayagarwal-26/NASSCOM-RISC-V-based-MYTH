@@ -1,0 +1,15 @@
+.section .text
+.global load
+.type load, @function
+
+load:
+        add     a4, a0, zero  # Initialize sum register a4 to 0
+        add     a2, a0, a1    # Load the loop count into a2
+        add     a3, a0, zero  # Initialize intermediate register a3 to 0
+
+loop:
+        add     a4, a3, a4    # Add intermediate sum to total
+        addi    a3, a3, 1     # Increment loop counter
+        blt     a3, a2, loop  # Repeat if counter is below limit
+        add     a0, a4, zero  # Store final result in a0
+        ret

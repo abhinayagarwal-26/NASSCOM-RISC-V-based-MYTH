@@ -1,0 +1,16 @@
+      @1
+
+         $err1 = ($bad_input || $illegal_op) ? 1 : 0;
+       
+      @3
+     
+         $err2 = ($err1 || $overflow) ? 1 : 0;
+     
+         //$err2 = (>>2$err1 || $overflow) ? 1 : 0;
+     
+         //when u do this, err1 value from 2 cycles after the current cycle is considered (not from 1st cycle) - so its wrong
+     
+      @6
+     
+         $err3 = ($divby0 || $err2) ? 1 : 0; 
+         
